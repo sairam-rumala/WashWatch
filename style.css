@@ -1,0 +1,631 @@
+/* ============================================================
+   WashWatch — B2B Car Wash Operations Platform
+   Design: Lamborghini-style automotive theater
+   Barlow Condensed, 0px radius, no shadows, surface contrast only
+   ============================================================ */
+
+/* Color tokens from DESIGN.md (Lamborghini automotive theater) */
+:root {
+  --color-giallo-vivo: #ffc000;
+  --color-giallo-ombra: #917300;
+  --color-carbony-black: #202020;
+  --color-pure-black: #000000;
+  --color-carbon-deep: #181818;
+  --color-pearl-white: #ffffff;
+  --color-marble-gray: #f5f5f5;
+  --color-graphite-border: #494949;
+  --color-steel-mid: #7d7d7d;
+  --color-ash-border: #969696;
+  --color-anvil: #313131;
+
+  /* Type scale: Barlow Condensed as LamboType substitute */
+  --text-caption: 10px;
+  --text-body: 16px;
+  --text-subheading: 18px;
+  --text-heading-sm: 27px;
+  --text-heading: 32px;
+  --text-heading-lg: 40px;
+  --text-display: 54px;
+  --text-display-lg: 80px;
+  --text-hero: 120px;
+}
+
+/* Reset — uniform uppercase, 0.023em tracking, weight 400 */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Barlow Condensed', 'LamboType', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.023em;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark light;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+a { text-decoration: none; }
+ul { list-style: none; }
+
+img, svg { display: block; }
+
+/* ============================================================
+   NAVIGATION: fixed dark bar, 64px height, no border-bottom
+   ============================================================ */
+.nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: var(--color-carbony-black);
+  color: var(--color-pearl-white);
+  height: 64px;
+  z-index: 100;
+  border-bottom: 1px solid var(--color-graphite-border);
+}
+
+.nav-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  height: 64px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-mark {
+  width: 28px;
+  height: 28px;
+  color: var(--color-giallo-vivo);
+}
+
+.nav-brand {
+  font-size: var(--text-body);
+  font-weight: 400;
+  color: var(--color-pearl-white);
+  letter-spacing: 0.023em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  font-size: var(--text-body);
+  color: var(--color-pearl-white);
+}
+
+.nav-links a:hover {
+  color: var(--color-giallo-vivo);
+}
+
+.btn-giallo {
+  display: inline-block;
+  background: var(--color-giallo-vivo);
+  color: var(--color-pure-black);
+  font-size: var(--text-body);
+  padding: 12px 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.023em;
+  border: none;
+  border-radius: 0;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.btn-giallo:hover {
+  background: var(--color-giallo-ombra);
+}
+
+.btn-ghost {
+  display: inline-block;
+  color: var(--color-pearl-white);
+  font-size: var(--text-body);
+  padding: 12px 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.023em;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.btn-ghost:hover {
+  color: var(--color-giallo-vivo);
+}
+
+.btn-primary-small {
+  display: inline-block;
+  background: var(--color-giallo-vivo);
+  color: var(--color-pure-black);
+  font-size: var(--text-body);
+  padding: 10px 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.023em;
+  border: none;
+  border-radius: 0;
+  font-weight: 400;
+}
+
+/* ============================================================
+   HERO: full-bleed dark stage — car being washed + tracking overlay
+   ============================================================ */
+.hero {
+  background: var(--color-carbony-black);
+  color: var(--color-pearl-white);
+  min-height: 100vh;
+  position: relative;
+  padding: 144px 16px 80px;
+}
+
+.hero-illustration {
+  width: 100%;
+  height: 500px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* Water spray particles animation */
+.hero-illustration circle[fill="#ffffff"] {
+  animation: spray-drop 2s ease-in-out infinite;
+}
+
+@keyframes spray-drop {
+  0%, 100% { opacity: 0.6; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-10px); }
+}
+
+.hero-illustration circle[fill="#ffc000"] {
+  animation: mist-drift 3s ease-in-out infinite;
+}
+
+@keyframes mist-drift {
+  0%, 100% { opacity: 0.15; transform: translateX(0) translateY(0); }
+  50% { opacity: 0.25; transform: translateX(30px) translateY(-15px); }
+}
+
+.hero-content {
+  position: relative;
+  max-width: 800px;
+}
+
+.eyebrow {
+  font-size: var(--text-body);
+  color: var(--color-steel-mid);
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-size: calc(var(--text-hero) * 0.9);
+  line-height: 0.92;
+  font-weight: 400;
+  margin-bottom: 32px;
+}
+
+.hero-sub {
+  font-size: var(--text-body);
+  color: var(--color-steel-mid);
+  max-width: 520px;
+  margin-bottom: 40px;
+  line-height: 1.5;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-metrics {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding-top: 56px;
+}
+
+.metric {
+  text-align: center;
+}
+
+.metric-value {
+  font-size: var(--text-display-lg);
+  font-weight: 400;
+  color: var(--color-giallo-vivo);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.metric-label {
+  font-size: var(--text-body);
+  color: var(--color-steel-mid);
+}
+
+/* ============================================================
+   SECTIONS: 80px section gaps, surface contrast only
+   ============================================================ */
+.section {
+  padding: 80px 16px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.section-white {
+  background: var(--color-pearl-white);
+  color: var(--color-carbon-deep);
+}
+
+.section-marble {
+  background: var(--color-marble-gray);
+  color: var(--color-carbon-deep);
+}
+
+.section-carbony {
+  background: var(--color-carbony-black);
+  color: var(--color-pearl-white);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 64px;
+}
+
+.section-title {
+  font-size: var(--text-display-lg);
+  line-height: 1;
+  font-weight: 400;
+  color: var(--color-carbon-deep);
+}
+
+.section-desc {
+  font-size: var(--text-body);
+  color: var(--color-steel-mid);
+}
+
+/* Feature grid: 4 cards, no radius, no shadows */
+.grid {
+  display: grid;
+  gap: 24px;
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Cell styling — flat, no borders, no radius */
+.cell {
+  padding: 24px;
+  background: transparent;
+  border: none;
+}
+
+/* Cell headings */
+.cell h3 {
+  font-size: var(--text-heading);
+  font-weight: 400;
+  margin-bottom: 16px;
+  color: var(--color-carbon-deep);
+}
+
+/* Cell paragraphs */
+.cell p {
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--color-steel-mid);
+}
+
+/* Cell list items */
+.cell li {
+  font-size: var(--text-body);
+  color: var(--color-steel-mid);
+  padding: 6px 0;
+  line-height: 1.5;
+}
+
+/* Hot badge for most popular plan */
+.hot-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--color-giallo-vivo);
+  color: var(--color-pure-black);
+  font-size: var(--text-body);
+  padding: 4px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.023em;
+}
+
+/* Cell with hot state (relative positioning context for hot badge) */
+.cell-hot {
+  position: relative;
+  background: var(--color-marble-gray);
+}
+
+/* Step number circle */
+.step-num {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  background: var(--color-giallo-vivo);
+  color: var(--color-pure-black);
+  font-size: var(--text-body);
+  font-weight: 400;
+  border-radius: 0;
+  text-align: center;
+  line-height: 32px;
+  margin-bottom: 16px;
+}
+
+/* ============================================================
+   REPORTS: data visualizations with tables
+   ============================================================ */
+.report-preview {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-graphite-border);
+}
+
+.report-type {
+  font-size: var(--text-body);
+  color: var(--color-steel-mid);
+  text-transform: uppercase;
+  letter-spacing: 0.023em;
+}
+
+.report-date {
+  font-size: var(--text-caption);
+  color: var(--color-ash-border);
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px 24px;
+  margin-bottom: 32px;
+}
+
+.report-card {
+  text-align: center;
+  background: transparent;
+  border: none;
+}
+
+.report-value {
+  font-size: var(--text-display);
+  font-weight: 400;
+  color: var(--color-giallo-vivo);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.report-label {
+  font-size: var(--text-caption);
+  color: var(--color-ash-border);
+  text-transform: uppercase;
+  letter-spacing: 0.023em;
+}
+
+.report-chart svg {
+  width: 100%;
+  height: auto;
+}
+
+.chart-caption {
+  font-size: var(--text-caption);
+  color: var(--color-ash-border);
+  margin-top: 8px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.023em;
+}
+
+/* Report table */
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 24px;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-graphite-border);
+}
+
+.table-row.header {
+  background: var(--color-marble-gray);
+}
+
+.table-row.header .table-cell {
+  color: var(--color-carbon-deep);
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.table-cell {
+  font-size: var(--text-body);
+  color: var(--color-steel-mid);
+}
+
+/* ============================================================
+   PRICING: 3 tiers
+   ============================================================ */
+.price {
+  font-size: var(--text-display-lg);
+  font-weight: 400;
+  color: var(--color-giallo-vivo);
+  margin-bottom: 8px;
+}
+
+.price-desc {
+  font-size: var(--text-caption);
+  color: var(--color-ash-border);
+  text-transform: uppercase;
+  letter-spacing: 0.023em;
+  margin-bottom: 24px;
+}
+
+/* ============================================================
+   CTA SECTION
+   ============================================================ */
+.cta-block {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 80px 16px;
+  text-align: center;
+}
+
+.cta-title {
+  font-size: var(--text-display-lg);
+  font-weight: 400;
+  margin-bottom: 24px;
+}
+
+.cta-sub {
+  font-size: var(--text-body);
+  color: var(--color-steel-mid);
+  margin-bottom: 40px;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: var(--color-carbon-deep);
+  color: var(--color-pearl-white);
+  padding: 24px 16px;
+}
+
+.footer-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.footer-copy {
+  font-size: var(--text-body);
+  color: var(--color-ash-border);
+  text-transform: uppercase;
+  letter-spacing: 0.023em;
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+@media (max-width: 1024px) {
+  .nav-links {
+    display: none;
+  }
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-3 {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .report-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .table-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .section-heading {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .hero {
+    padding: 120px 16px 64px;
+  }
+}
+
+@media (max-width: 640px) {
+  .eyebrow {
+    display: none;
+  }
+  .hero h1 {
+    font-size: calc(var(--text-hero) * 0.45);  /* ~54px */
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero-sub {
+    font-size: var(--text-body);
+    max-width: 100%;
+    margin-bottom: 32px;
+  }
+  .hero-cta {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .hero-cta .btn-giallo, .hero-cta .btn-ghost {
+    width: 100%;
+    text-align: center;
+  }
+  .hero-metrics {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-top: 24px;
+  }
+  .metric-value {
+    font-size: var(--text-display);
+  }
+  .metric-label {
+    font-size: var(--text-caption);
+  }
+  .section-title {
+    font-size: var(--text-display);
+  }
+  .nav-inner {
+    padding: 0 12px;
+  }
+  .section-heading {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 1024px) and (min-width: 641px) {
+  .report-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .table-row {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .hero-metrics {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
