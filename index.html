@@ -34,164 +34,123 @@
     </div>
   </nav>
 
-  <!-- Hero: Full-bleed dark stage with surveillance camera view of car wash bay -->
+  <!-- Hero: Car wash bay image followed by content -->
   <header class="hero">
-    <div class="hero-bg">
-      <!-- Hero image: Car wash bay surveillance view -->
-      <img class="hero-image" src="asset/Gemini_Generated_Image_9s5csc9s5csc9s5c.png" alt="Car wash bay surveillance camera view" />
-      
-      <!-- Overlay: Vignette for camera feed effect -->
-      <div class="hero-vignette"></div>
-      
-      <!-- Overlay: Scanlines for CRT/camera feed feel -->
-      <div class="hero-scanlines"></div>
-      
-      <!-- SVG Overlay: AI Tracking UI (surveillance HUD) -->
-      <svg class="hero-hud" viewBox="0 0 1200 750" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="hudVignette" cx="50%" cy="50%" r="70%">
-            <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
-            <stop offset="70%" stop-color="#000000" stop-opacity="0.1"/>
-            <stop offset="100%" stop-color="#000000" stop-opacity="0.35"/>
-          </radialGradient>
-        </defs>
-        
-        <!-- Subtle vignette overlay on HUD -->
-        <rect x="0" y="0" width="1200" height="750" fill="url(#hudVignette)"/>
-        
-        <!-- Tracking data overlay panel (top-left of feed) -->
-        <g transform="translate(36, 36)" font-family="monospace" font-weight="bold">
-          <!-- Panel background -->
-          <rect x="0" y="0" width="320" height="180" rx="0" fill="#000" opacity="0.88"/>
-          <rect x="1" y="1" width="318" height="178" rx="0" fill="none" stroke="#ffc000" stroke-width="1.5"/>
-          
-          <!-- Camera identifier -->
-          <text x="14" y="28" fill="#ffc000" font-size="13">CAM_03  •  BAY_03  •  LIVE</text>
-          <line x1="14" y1="34" x2="306" y2="34" stroke="#333" stroke-width="0.5"/>
-          
-          <!-- Tracking data -->
-          <text x="14" y="58" fill="#fff" font-size="11">VEHICLE ID: WW-8472</text>
-          <text x="14" y="76" fill="#fff" font-size="11">STATUS: IN WASH — PRE-SOAK</text>
-          <text x="14" y="94" fill="#fff" font-size="11">DURATION: 01:47 / 04:30</text>
-          <text x="14" y="112" fill="#fff" font-size="11">BAY: 3  |  PROFILE: PREMIUM</text>
-          <text x="14" y="130" fill="#fff" font-size="11">OPERATOR: AUTO  |  LANE: 1</text>
-          
-          <!-- Progress bar -->
-          <rect x="14" y="144" width="292" height="8" rx="0" fill="#1a1a1a" stroke="#333" stroke-width="0.5"/>
-          <rect x="15" y="145" width="112" height="6" rx="0" fill="#ffc000">
-            <animate attributeName="width" values="112;118;112" dur="3s" repeatCount="indefinite"/>
-          </rect>
-          
-          <!-- Progress text -->
-          <text x="14" y="170" fill="#888" font-size="10">PROGRESS: 38%  |  ETA: 02:43</text>
-        </g>
-        
-        <!-- AI Detection bounding box overlay (animated) - centered on vehicle -->
-        <g transform="translate(420, 280)" stroke="#ffc000" stroke-width="2.5" fill="none">
-          <!-- Main vehicle detection box -->
-          <rect x="18" y="13" width="320" height="120" rx="0" opacity="0.9">
-            <animate attributeName="opacity" values="0.9;0.55;0.9" dur="2s" repeatCount="indefinite"/>
-          </rect>
-          <!-- Corner brackets -->
-          <g stroke-width="4">
-            <path d="M18 13 L68 13 M18 13 L18 53" stroke-linecap="square"/>
-            <path d="M338 13 L288 13 M338 13 L338 53" stroke-linecap="square"/>
-            <path d="M18 133 L68 133 M18 133 L18 93" stroke-linecap="square"/>
-            <path d="M338 133 L288 133 M338 133 L338 93" stroke-linecap="square"/>
-          </g>
-          <!-- Detection label -->
-          <text x="28" y="8" fill="#ffc000" font-family="monospace" font-size="11" font-weight="bold" opacity="0.95">VEHICLE DETECTED</text>
-          <text x="28" y="148" fill="#ffc000" font-family="monospace" font-size="11" font-weight="bold" opacity="0.95">CLASS: SEDAN  |  CONF: 99.2%</text>
-          
-          <!-- Distance/speed info -->
-          <text x="28" y="168" fill="#ffc000" font-family="monospace" font-size="10" opacity="0.8">DIST: 3.2m  |  SPD: 0.0 km/h  |  DIR: STATIONARY</text>
-        </g>
-        
-        <!-- Camera UI elements: recording indicator (top-right) -->
-        <g transform="translate(940, 36)" font-family="monospace" font-weight="bold">
-          <!-- REC indicator -->
-          <circle cx="24" cy="12" r="8" fill="#ff3333" opacity="0.95">
-            <animate attributeName="opacity" values="0.95;0.3;0.95" dur="1s" repeatCount="indefinite"/>
-          </circle>
-          <text x="40" y="15" fill="#ff3333" font-size="12">REC</text>
-          
-          <!-- Timestamp -->
-          <text x="0" y="42" fill="#fff" font-size="11" opacity="0.85">2026-12-08  14:23:47</text>
-          
-          <!-- Resolution badge -->
-          <rect x="0" y="52" width="96" height="22" rx="0" fill="#1a1a1a" stroke="#333" stroke-width="0.5"/>
-          <text x="10" y="67" fill="#888" font-size="9">4K  3840×2160</text>
-        </g>
-        
-        <!-- Zone markers on floor (bottom) -->
-        <g stroke="#ffc000" stroke-width="2" fill="none" opacity="0.7" font-family="monospace" font-size="10" font-weight="bold">
-          <!-- Entry zone -->
-          <rect x="80" y="620" width="200" height="50" rx="0" stroke-dasharray="10 6">
-            <animate attributeName="stroke-dashoffset" values="0;32;0" dur="2s" repeatCount="indefinite"/>
-          </rect>
-          <text x="100" y="658" fill="#ffc000" opacity="0.8">ENTRY ZONE</text>
-          
-          <!-- Wash zone -->
-          <rect x="380" y="620" width="440" height="50" rx="0" stroke-dasharray="10 6">
-            <animate attributeName="stroke-dashoffset" values="0;32;0" dur="2s" repeatCount="indefinite" begin="0.5s"/>
-          </rect>
-          <text x="460" y="658" fill="#ffc000" opacity="0.8">ACTIVE WASH ZONE</text>
-          
-          <!-- Exit zone -->
-          <rect x="920" y="620" width="200" height="50" rx="0" stroke-dasharray="10 6">
-            <animate attributeName="stroke-dashoffset" values="0;32;0" dur="2s" repeatCount="indefinite" begin="1s"/>
-          </rect>
-          <text x="940" y="658" fill="#ffc000" opacity="0.8">EXIT ZONE</text>
-        </g>
-        
-        <!-- Side sensor indicators (left/right edges) -->
-        <g fill="#ffc000" font-family="monospace" font-size="9" font-weight="bold">
-          <!-- Left side sensors -->
-          <rect x="18" y="220" width="10" height="40" rx="0" opacity="0.75">
-            <animate attributeName="opacity" values="0.75;1;0.75" dur="1.5s" repeatCount="indefinite"/>
-          </rect>
-          <text x="8" y="252" transform="rotate(-90, 8, 252)" fill="#ffc000" opacity="0.6">SENSOR_A1</text>
-          
-          <rect x="18" y="310" width="10" height="40" rx="0" opacity="0.75">
-            <animate attributeName="opacity" values="0.75;1;0.75" dur="1.5s" repeatCount="indefinite" begin="0.3s"/>
-          </rect>
-          <text x="8" y="342" transform="rotate(-90, 8, 342)" fill="#ffc000" opacity="0.6">SENSOR_A2</text>
-          
-          <rect x="18" y="400" width="10" height="40" rx="0" opacity="0.75">
-            <animate attributeName="opacity" values="0.75;1;0.75" dur="1.5s" repeatCount="indefinite" begin="0.6s"/>
-          </rect>
-          <text x="8" y="432" transform="rotate(-90, 8, 432)" fill="#ffc000" opacity="0.6">SENSOR_A3</text>
-          
-          <!-- Right side sensors -->
-          <rect x="1172" y="220" width="10" height="40" rx="0" opacity="0.75">
-            <animate attributeName="opacity" values="0.75;1;0.75" dur="1.5s" repeatCount="indefinite" begin="0.2s"/>
-          </rect>
-          <text x="1174" y="276" transform="rotate(90, 1174, 276)" fill="#ffc000" opacity="0.6">SENSOR_B1</text>
-          
-          <rect x="1172" y="310" width="10" height="40" rx="0" opacity="0.75">
-            <animate attributeName="opacity" values="0.75;1;0.75" dur="1.5s" repeatCount="indefinite" begin="0.5s"/>
-          </rect>
-          <text x="1174" y="366" transform="rotate(90, 1174, 366)" fill="#ffc000" opacity="0.6">SENSOR_B2</text>
-          
-          <rect x="1172" y="400" width="10" height="40" rx="0" opacity="0.75">
-            <animate attributeName="opacity" values="0.75;1;0.75" dur="1.5s" repeatCount="indefinite" begin="0.8s"/>
-          </rect>
-          <text x="1174" y="456" transform="rotate(90, 1174, 456)" fill="#ffc000" opacity="0.6">SENSOR_B3</text>
-        </g>
-        
-        <!-- Watermark / brand in corner -->
-        <g transform="translate(36, 680)" font-family="monospace" font-weight="bold" fill="#ffc000" opacity="0.35">
-          <text x="0" y="0" font-size="11">WASHWATCH.AI  •  TRACEABILITY ENGINE v2.4.1</text>
-        </g>
-      </svg>
-    </div>
-    <div class="hero-content">
-      <p class="eyebrow">FULL TRACEABILITY FOR CAR WASH OPERATIONS</p>
-      <h1>EVERY CAR.<br>EVERY SECOND.<br>FULLY TRACKED.</h1>
-      <p class="hero-sub">WASHWATCH GIVES CAR WASH OWNERS COMPLETE VISIBILITY INTO EVERY VEHICLE THAT ENTERS THEIR FACILITY — ARRIVAL TIME, WASH DURATION, BAY UTILIZATION, AND OPERATOR PERFORMANCE — ALL IN REAL-TIME REPORTS.</p>
-      <div class="hero-cta">
-        <a class="btn-giallo" href="#contact">START FREE TRIAL →</a>
-        <a class="btn-ghost" href="#features">SEE FEATURES →</a>
+    <!-- Hero image: Car wash bay -->
+    <img class="hero-image" src="asset/Gemini_Generated_Image_9s5csc9s5csc9s5c.png" alt="Car wash bay" />
+    <div class="hero-layout">
+      <div class="hero-content">
+        <p class="eyebrow">FULL TRACEABILITY FOR CAR WASH OPERATIONS</p>
+        <h1>EVERY CAR.<br>EVERY SECOND.<br>FULLY TRACKED.</h1>
+        <p class="hero-sub">WASHWATCH GIVES CAR WASH OWNERS COMPLETE VISIBILITY INTO EVERY VEHICLE THAT ENTERS THEIR FACILITY — ARRIVAL TIME, WASH DURATION, BAY UTILIZATION, AND OPERATOR PERFORMANCE — ALL IN REAL-TIME REPORTS.</p>
+        <div class="hero-cta">
+          <a class="btn-giallo" href="#contact">START FREE TRIAL →</a>
+          <a class="btn-ghost" href="#features">SEE FEATURES →</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-chart-panel">
+          <div class="hero-chart-heading">
+            <div>
+              <p class="hero-chart-kicker">WEEKLY PERFORMANCE</p>
+              <h2 class="hero-chart-title">REVENUE TRAJECTORY</h2>
+            </div>
+          </div>
+          <div class="hero-chart-totals">
+            <div>
+              <strong data-count-up="39400" data-count-format="currency" style="--metric-delay: 100ms">$39.4K</strong>
+              <span>REVENUE EARNED</span>
+            </div>
+            <div>
+              <strong class="hero-chart-total-forecast" data-count-up="50400" data-count-format="currency" style="--metric-delay: 220ms">$50.4K</strong>
+              <span>WEEK FORECAST</span>
+            </div>
+            <div>
+              <strong data-count-up="315" style="--metric-delay: 340ms">315</strong>
+              <span>CARS THIS WEEK</span>
+            </div>
+          </div>
+          <div class="hero-chart-plot">
+          <svg class="hero-chart" viewBox="0 0 680 286" role="group" aria-labelledby="heroChartTitle heroChartDescription">
+            <title id="heroChartTitle">Weekly car arrivals, revenue, and revenue projection</title>
+            <desc id="heroChartDescription">Illustrative demo data. Bars show 34, 42, 39, 58, 64, and 78 cars from Monday through Saturday. The solid line shows daily earned revenue, and the dashed line projects Sunday's revenue at 11 thousand dollars. These are not live business figures.</desc>
+            <defs>
+              <linearGradient id="heroChartFill" x1="0" y1="56" x2="0" y2="236" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffc000" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#ffc000" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <text class="hero-chart-axis-title hero-chart-axis-title-revenue" x="64" y="24">REVENUE / DAY</text>
+            <text class="hero-chart-axis-title hero-chart-axis-title-cars" x="616" y="24" text-anchor="end">CARS / DAY</text>
+            <g class="hero-chart-grid">
+              <path d="M64 56H604"/>
+              <path d="M64 116H604"/>
+              <path d="M64 176H604"/>
+              <path d="M64 236H604"/>
+            </g>
+            <g class="hero-chart-axis hero-chart-axis-revenue">
+              <text x="54" y="60" text-anchor="end">$12K</text>
+              <text x="54" y="120" text-anchor="end">$8K</text>
+              <text x="54" y="180" text-anchor="end">$4K</text>
+              <text x="54" y="240" text-anchor="end">$0</text>
+            </g>
+            <g class="hero-chart-axis hero-chart-axis-cars">
+              <text x="616" y="60">90</text>
+              <text x="616" y="120">60</text>
+              <text x="616" y="180">30</text>
+              <text x="616" y="240">0</text>
+            </g>
+            <g class="hero-chart-bars">
+              <rect class="hero-chart-bar" style="--bar-delay: 80ms" x="76" y="168" width="24" height="68"><title>Monday: 34 cars</title></rect>
+              <rect class="hero-chart-bar" style="--bar-delay: 140ms" x="154" y="152" width="24" height="84"><title>Tuesday: 42 cars</title></rect>
+              <rect class="hero-chart-bar" style="--bar-delay: 200ms" x="232" y="158" width="24" height="78"><title>Wednesday: 39 cars</title></rect>
+              <rect class="hero-chart-bar" style="--bar-delay: 260ms" x="310" y="120" width="24" height="116"><title>Thursday: 58 cars</title></rect>
+              <rect class="hero-chart-bar" style="--bar-delay: 320ms" x="388" y="108" width="24" height="128"><title>Friday: 64 cars</title></rect>
+              <rect class="hero-chart-bar hero-chart-bar--latest" style="--bar-delay: 380ms" x="466" y="80" width="24" height="156"><title>Saturday: 78 cars</title></rect>
+            </g>
+            <path class="hero-chart-area" d="M88 171.5 L166 158 L244 164 L322 126.5 L400 114.5 L478 90.5 L478 236 L88 236 Z" fill="url(#heroChartFill)"/>
+            <path class="hero-chart-line" pathLength="1" d="M88 171.5 L166 158 L244 164 L322 126.5 L400 114.5 L478 90.5"/>
+            <path class="hero-chart-projection" d="M478 90.5 L556 71"/>
+            <g class="hero-chart-points">
+              <circle class="hero-chart-point" style="--point-delay: 420ms" cx="88" cy="171.5" r="4"><title>Monday: $4,300 earned</title></circle>
+              <circle class="hero-chart-point" style="--point-delay: 500ms" cx="166" cy="158" r="4"><title>Tuesday: $5,200 earned</title></circle>
+              <circle class="hero-chart-point" style="--point-delay: 580ms" cx="244" cy="164" r="4"><title>Wednesday: $4,800 earned</title></circle>
+              <circle class="hero-chart-point" style="--point-delay: 660ms" cx="322" cy="126.5" r="4"><title>Thursday: $7,300 earned</title></circle>
+              <circle class="hero-chart-point" style="--point-delay: 740ms" cx="400" cy="114.5" r="4"><title>Friday: $8,100 earned</title></circle>
+              <circle class="hero-chart-point" style="--point-delay: 820ms" cx="478" cy="90.5" r="4"><title>Saturday: $9,700 earned</title></circle>
+              <circle class="hero-chart-point hero-chart-point-forecast" style="--point-delay: 1050ms" cx="556" cy="71" r="5"><title>Sunday projection: $11,000</title></circle>
+            </g>
+            <g class="hero-chart-days">
+              <text x="88" y="264" text-anchor="middle">MON</text>
+              <text x="166" y="264" text-anchor="middle">TUE</text>
+              <text x="244" y="264" text-anchor="middle">WED</text>
+              <text x="322" y="264" text-anchor="middle">THU</text>
+              <text x="400" y="264" text-anchor="middle">FRI</text>
+              <text x="478" y="264" text-anchor="middle">SAT</text>
+              <text x="556" y="264" text-anchor="middle">SUN</text>
+            </g>
+          </svg>
+          <button class="hero-chart-hit-target" type="button" style="--point-x: 12.94%; --point-y: 59.97%" aria-label="Monday: 34 cars, $4,300 earned" data-tooltip="MONDAY · 34 CARS · $4.3K EARNED"></button>
+          <button class="hero-chart-hit-target" type="button" style="--point-x: 24.41%; --point-y: 55.24%" aria-label="Tuesday: 42 cars, $5,200 earned" data-tooltip="TUESDAY · 42 CARS · $5.2K EARNED"></button>
+          <button class="hero-chart-hit-target" type="button" style="--point-x: 35.88%; --point-y: 57.34%" aria-label="Wednesday: 39 cars, $4,800 earned" data-tooltip="WEDNESDAY · 39 CARS · $4.8K EARNED"></button>
+          <button class="hero-chart-hit-target" type="button" style="--point-x: 47.35%; --point-y: 44.23%" aria-label="Thursday: 58 cars, $7,300 earned" data-tooltip="THURSDAY · 58 CARS · $7.3K EARNED"></button>
+          <button class="hero-chart-hit-target" type="button" style="--point-x: 58.82%; --point-y: 40.03%" aria-label="Friday: 64 cars, $8,100 earned" data-tooltip="FRIDAY · 64 CARS · $8.1K EARNED"></button>
+          <button class="hero-chart-hit-target" type="button" style="--point-x: 70.29%; --point-y: 31.64%" aria-label="Saturday: weekly peak, 78 cars, $9,700 earned" data-tooltip="SATURDAY · PEAK · 78 CARS · $9.7K EARNED"></button>
+          <button class="hero-chart-hit-target" type="button" style="--point-x: 81.76%; --point-y: 24.83%" aria-label="Sunday projection: $11,000; car count unavailable" data-tooltip="SUNDAY · FORECAST · $11K · CARS N/A"></button>
+          <div class="hero-chart-tooltip" id="heroChartTooltip" role="tooltip" aria-hidden="true"></div>
+          </div>
+          <div class="hero-chart-footer">
+            <div class="hero-chart-legend">
+              <span><i class="legend-cars"></i>CARS ARRIVED</span>
+              <span><i class="legend-revenue"></i>REVENUE EARNED</span>
+              <span><i class="legend-forecast"></i>PROJECTED</span>
+            </div>
+            <div class="hero-chart-insights">
+              <span class="hero-chart-peak">PEAK DAY · SATURDAY · 78 CARS</span>
+              <span class="hero-chart-note">ILLUSTRATIVE DATA / NOT LIVE</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
     <div class="hero-metrics">
@@ -207,8 +166,8 @@
         <span class="metric-value">99.2%</span>
         <span class="metric-label">UPTIME</span>
       </div>
-      <div class="metric">
-        <span class="metric-value">4.8★</span>
+      <div class="metric metric-rating">
+        <span class="metric-value">4.8<span class="metric-star" aria-hidden="true">★</span></span>
         <span class="metric-label">CUSTOMER RATING</span>
       </div>
     </div>
@@ -488,5 +447,112 @@
     </div>
   </footer>
 
+  <script>
+    const hero = document.querySelector(".hero");
+    const headline = hero && hero.querySelector("h1");
+    const ratingMetric = hero && hero.querySelector(".metric-rating");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const chartTooltip = hero && hero.querySelector(".hero-chart-tooltip");
+    const chartTargets = hero ? hero.querySelectorAll(".hero-chart-hit-target") : [];
+    let hoveredChartTarget = null;
+    let focusedChartTarget = null;
+
+    const countUpMetric = (metric, index) => {
+      const target = Number(metric.dataset.countUp);
+      const isCurrency = metric.dataset.countFormat === "currency";
+
+      window.setTimeout(() => {
+        let startTime;
+        const update = (timestamp) => {
+          if (startTime === undefined) startTime = timestamp;
+          const progress = Math.min((timestamp - startTime) / 1100, 1);
+          const easedProgress = 1 - Math.pow(1 - progress, 3);
+          const value = target * easedProgress;
+
+          metric.textContent = isCurrency
+            ? `$${(value / 1000).toFixed(1)}K`
+            : Math.round(value).toLocaleString("en-US");
+
+          if (progress < 1) requestAnimationFrame(update);
+        };
+
+        requestAnimationFrame(update);
+      }, index * 120);
+    };
+
+    const updateChartTooltip = () => {
+      const target = focusedChartTarget || hoveredChartTarget;
+      if (!target || !chartTooltip) {
+        if (chartTooltip) {
+          chartTooltip.classList.remove("is-visible");
+          chartTooltip.setAttribute("aria-hidden", "true");
+        }
+        return;
+      }
+
+      chartTooltip.textContent = target.dataset.tooltip;
+      chartTooltip.classList.add("is-visible");
+      chartTooltip.setAttribute("aria-hidden", "false");
+
+      const plotRect = target.closest(".hero-chart-plot").getBoundingClientRect();
+      const markerRect = target.getBoundingClientRect();
+      const left = Math.max(8, Math.min(
+        markerRect.left + markerRect.width / 2 - plotRect.left - chartTooltip.offsetWidth / 2,
+        plotRect.width - chartTooltip.offsetWidth - 8
+      ));
+      const aboveMarker = markerRect.top - plotRect.top - chartTooltip.offsetHeight - 8;
+      const top = aboveMarker >= 8 ? aboveMarker : markerRect.bottom - plotRect.top + 8;
+
+      chartTooltip.style.left = `${left}px`;
+      chartTooltip.style.top = `${top}px`;
+    };
+
+    chartTargets.forEach((target) => {
+      target.addEventListener("pointerenter", () => {
+        hoveredChartTarget = target;
+        updateChartTooltip();
+      });
+      target.addEventListener("pointerleave", () => {
+        if (hoveredChartTarget === target) hoveredChartTarget = null;
+        updateChartTooltip();
+      });
+      target.addEventListener("focus", () => {
+        focusedChartTarget = target;
+        target.classList.add("is-focused");
+        updateChartTooltip();
+      });
+      target.addEventListener("blur", () => {
+        if (focusedChartTarget === target) focusedChartTarget = null;
+        target.classList.remove("is-focused");
+        updateChartTooltip();
+      });
+    });
+
+    if (hero && headline && "IntersectionObserver" in window && !reduceMotion) {
+      hero.classList.add("hero-animation-ready");
+      const animationTarget = hero.querySelector(".hero-visual") || headline;
+
+      const observer = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          hero.classList.add("hero-animation-triggered");
+          hero.querySelectorAll("[data-count-up]").forEach(countUpMetric);
+          observer.disconnect();
+        }
+      }, { threshold: 0.25 });
+
+      observer.observe(animationTarget);
+    }
+
+    if (ratingMetric && "IntersectionObserver" in window && !reduceMotion) {
+      const ratingObserver = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          ratingMetric.classList.add("is-shining");
+          ratingObserver.disconnect();
+        }
+      }, { threshold: 0.5 });
+
+      ratingObserver.observe(ratingMetric);
+    }
+  </script>
 </body>
 </html>
